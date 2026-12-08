@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Convite do Miguel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%8E%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Convite do Miguel – 2 aninhos">
+<meta property="og:description" content="Toque para abrir o convite!">
+<meta name="claude:search" content="Convite de aniversário interativo de 2 anos do Miguel, tema Carros (Relâmpago McQueen) com festa na piscina. Uma carta vermelha fechada com o carro animado; ao tocar, ela abre e o convite sai de dentro, com botão para abrir o endereço no mapa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#d9261c; --red-dk:#a81812; --red-md:#c21f17; --yellow:#ffd21f; --ink:#161a26; --sky1:#ff9f4a; --sky2:#2a3b72;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;height:100%;overflow:hidden;display:grid;place-items:center;
+  font-family:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  background:
+    linear-gradient(to bottom,transparent 82%,#262a36 82%),
+    linear-gradient(to bottom,var(--sky2),var(--sky1) 80%);
+  background-color:var(--ink);
+}
+body::after{ /* faixa tracejada da pista */
+  content:"";position:fixed;left:0;right:0;bottom:9%;height:5px;
+  background:repeating-linear-gradient(90deg,var(--yellow) 0 36px,transparent 36px 72px);opacity:.85;pointer-events:none
+}
+.scene{
+  --w:min(92vw,400px,calc((100dvh - 150px)/1.12));
+  position:relative;width:var(--w);aspect-ratio:100/112;perspective:1200px;margin-top:6vh
+}
+.scene>*{position:absolute}
+.back{inset:0;background:var(--red-dk);border-radius:10px;z-index:1;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card{left:5%;width:90%;bottom:5%;z-index:2;border-radius:6px;overflow:visible;
+  transition:transform 1s cubic-bezier(.3,.8,.3,1);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card .inv{display:block;width:100%;height:auto;border-radius:6px}
+.hot{position:absolute;left:56%;top:60.4%;width:34.3%;height:7.2%;border-radius:14px;display:block;cursor:pointer}
+.hot:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.revealed .hot{animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,210,31,.85)}100%{box-shadow:0 0 0 16px rgba(255,210,31,0)}}
+.pocket{inset:0;z-index:3;background:var(--red);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:10px}
+.pocket::before{ /* dobras laterais */
+  content:"";position:absolute;inset:0;background:var(--red-md);
+  clip-path:polygon(0 0,50% 52%,0 100%)
+}
+.pocket::after{ /* faixa quadriculada */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:7%;
+  background:repeating-conic-gradient(#fff 0 25%,var(--ink) 0 50%) 0 0/28px 28px;opacity:.95
+}
+.flap{left:0;right:0;top:0;height:52%;z-index:4;background:var(--red);transform-origin:top center;
+  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;
+  transition:transform .75s ease-in-out,z-index 0s .38s,translate .9s ease-in,opacity .9s}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.0),rgba(0,0,0,.18))}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.front{left:0;right:0;top:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .35s}
+.open .front{opacity:0}
+.sticker{margin-top:13%;width:68%;aspect-ratio:440/288;border-radius:16px;border:4px solid var(--yellow);overflow:hidden;
+  transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.4);background:#000}
+.sticker img{display:block;width:100%;height:100%;object-fit:cover}
+.title{margin:5% 6% 0;text-align:center;color:var(--yellow);font-size:calc(var(--w)*.067);line-height:1.12;letter-spacing:.02em;
+  text-shadow:0 2px 0 var(--ink),0 0 10px rgba(0,0,0,.3)}
+.btn{pointer-events:auto;margin-top:4%;font:inherit;font-size:calc(var(--w)*.055);letter-spacing:.04em;color:var(--ink);background:var(--yellow);
+  border:0;border-radius:999px;padding:.55em 1.5em;cursor:pointer;box-shadow:0 5px 0 #b88f00,0 10px 16px rgba(0,0,0,.35);
+  animation:bob 1.6s ease-in-out infinite}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b88f00}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.gone .back,.gone .pocket,.gone .flap{translate:0 75vh;opacity:0;transition:translate 1s ease-in,opacity 1s}
+.back,.pocket{transition:translate 1s ease-in,opacity 1s}
+.close{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);translate:-50% 0;z-index:20;font:inherit;font-size:.95rem;letter-spacing:.04em;
+  color:#fff;background:var(--red);border:3px solid var(--yellow);border-radius:999px;padding:.5em 1.4em;cursor:pointer;
+  box-shadow:0 4px 0 var(--red-dk),0 8px 14px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scene.revealed ~ .close{opacity:1;visibility:visible;transition:opacity .35s}
+.close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn,.revealed .hot{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="back"></div>
+  <div class="card" id="card">
+    <img class="inv" alt="Convite: aniversário de 2 anos do Miguel, dia 19/12/2026 (sábado), às 11:00, na Rua Marina Pinto de Oliveira, 11, Vale da Simpatia, São João de Meriti - RJ" src="invite.jpg">
+    <a class="hot" id="hot" href="https://www.google.com/maps/search/?api=1&query=Rua%20Marina%20Pinto%20de%20Oliveira%2C%2011%2C%20Vale%20da%20Simpatia%2C%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%2C%20RJ%2C%20Brasil" target="_blank" rel="noopener" aria-label="Abrir a localização no mapa" tabindex="-1"></a>
+  </div>
+  <div class="pocket"></div>
+  <div class="flap"></div>
+  <div class="front">
+    <div class="sticker"><img alt="Relâmpago McQueen" src="car.gif"></div>
+    <div class="title">MEU CONVITE ESPECIAL<br>PARA VOCÊ</div>
+    <button class="btn" id="btn" type="button">TOQUE PARA ABRIR</button>
+  </div>
+</main>
+<button class="close" id="close" type="button">Fechar convite</button>
+<script>
+(function(){
+  var scene=document.getElementById('scene'),card=document.getElementById('card'),btn=document.getElementById('btn'),hot=document.getElementById('hot'),closeBtn=document.getElementById('close'),done=false,st=null;
+  btn.addEventListener('click',function(){
+    if(done)return;done=true;
+    var r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    st=r;
+    scene.classList.add('open');
+    setTimeout(function(){card.style.transform='translateY('+(-r.height*0.46)+'px)';},650);
+    setTimeout(function(){
+      var vw=window.innerWidth,vh=window.innerHeight,ratio=1199/1312;
+      var tw=Math.min(vw*0.94,vh*0.84*ratio,640),s=tw/r.width;
+      card.style.zIndex=7;
+      card.style.transform='translate('+(vw/2-cx)+'px,'+(vh*0.47-cy)+'px) scale('+s+')';
+      scene.classList.add('gone');
+      setTimeout(function(){scene.classList.add('revealed');hot.tabIndex=0;},1100);
+    },1850);
+  });
+  closeBtn.addEventListener('click',function(){
+    if(!done||!st)return;
+    scene.classList.remove('revealed');hot.tabIndex=-1;
+    scene.classList.remove('gone');
+    card.style.transform='translateY('+(-st.height*0.46)+'px)';
+    setTimeout(function(){card.style.zIndex=2;card.style.transform='';},1100);
+    setTimeout(function(){scene.classList.remove('open');},2150);
+    setTimeout(function(){done=false;btn.focus({preventScroll:true});},2900);
+  });
+})();
+</script>
+</body>
+</html>
